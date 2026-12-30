@@ -8,7 +8,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Emor's Gacha Life Codes Manager</title>
     <!-- PWA -->
-    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
     <meta name="theme-color" content="#0f0c29">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1435,10 +1435,8 @@
                                     <div class="password-rules" data-for="acct-password" data-title="New passwords need:" hidden></div>
                                     <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                                         <button type="submit" class="btn" style="padding: 6px 12px; font-size: 13px;">Retrieve Database</button>
-                                        <button type="button" class="btn" style="padding: 6px 12px; font-size: 13px;" onclick="createAccount()">Create Database</button>
                                         <button type="button" class="btn-secondary" style="padding: 6px 12px; font-size: 13px;" onclick="forgotPassword()">Forgot Password</button>
                                     </div>
-                                    <small style="display: block; margin-top: 6px; color: var(--text-sub);">By creating a database, you agree to the <a href="#" onclick="event.preventDefault(); openPolicyModal();" style="color: #38bdf8;">User Policy</a>.</small>
                                 </form>
                                 <div id="acct-signed-in" hidden>
                                     <p id="acct-who" style="margin: 0 0 8px; font-size: 13px; overflow-wrap: anywhere;"></p>
@@ -1875,7 +1873,7 @@
         <div class="share-preview" id="sharePreview"><span class="share-loading">Drawing card…</span></div>
         <div class="share-actions">
             <button id="shareImgBtn" onclick="shareCardImage()">📷 Share image</button>
-            <button class="btn-secondary" id="shareLinkBtn" onclick="copyShareLink()">🔗 Copy link</button>
+            <button class="btn-secondary" id="shareLinkBtn" style="display:none" onclick="copyShareLink()">🔗 Copy link</button>
             <button class="btn-secondary" onclick="copyShareCode()">📋 Copy code</button>
         </div>
         <p class="share-note" id="shareNote"></p>
